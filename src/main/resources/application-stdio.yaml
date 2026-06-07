@@ -1,0 +1,22 @@
+# stdio transport: the AI client launches this jar as a subprocess and talks over stdin/stdout.
+#
+# CRITICAL: with stdio, stdout carries the JSON-RPC protocol. ANY other output (the Spring banner,
+# normal log lines) corrupts the stream and the client fails to connect. So we:
+#   - turn the web server off (we don't need Tomcat for stdio),
+#   - turn the banner off,
+#   - blank the console log pattern (logs would otherwise go to stdout).
+spring:
+  main:
+    web-application-type: none
+    banner-mode: off
+  ai:
+    mcp:
+      server:
+        stdio: true
+
+logging:
+  pattern:
+    console:   # empty on purpose — disables console logging so stdout stays clean for JSON-RPC
+  # Logs still go to a file so you can debug without polluting the protocol stream.
+  file:
+    name: product-mcp-server.log

@@ -1,0 +1,10 @@
+# Streamable HTTP transport: a normal long-running web server that many agents can share.
+# The MCP endpoint is served at http://localhost:8080/mcp
+spring:
+  ai:
+    mcp:
+      server:
+        protocol: STREAMABLE
+
+server:
+  port: 8080

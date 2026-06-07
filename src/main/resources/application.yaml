@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: product-mcp-server
+  ai:
+    mcp:
+      server:
+        # How the server identifies itself to connecting agents.
+        name: product-mcp-server
+        version: 0.0.1
+        # SYNC = blocking, servlet-style server (matches the WebMVC starter).
+        type: SYNC
+        # Tools / resources / prompts are all enabled by default; listed here for visibility.
+        capabilities:
+          tool: true
+          resource: true
+          prompt: true
+
+# Two profiles select the transport:
+#   --spring.profiles.active=stdio  -> local subprocess transport (Claude Desktop)
+#   --spring.profiles.active=http   -> Streamable HTTP at http://localhost:8080/mcp (Claude Code, remote)

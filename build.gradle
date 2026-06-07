@@ -1,0 +1,47 @@
+plugins {
+  id 'java'
+  id 'org.springframework.boot' version '4.0.6'
+  id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.tucanoo'
+version = '0.0.1-SNAPSHOT'
+description = 'product-mcp-server'
+
+java {
+  toolchain {
+    languageVersion = JavaLanguageVersion.of(25)
+  }
+}
+
+repositories {
+  mavenCentral()
+}
+
+ext {
+  // 2.0.x is the Spring AI line that targets Spring Boot 4. Latest is 2.0.0-RC1 (pre-GA);
+  // pin it explicitly and move to 2.0.0 GA when it ships.
+  set('springAiVersion', "2.0.0-RC1")
+}
+
+dependencies {
+  // WebMVC MCP server starter: serves BOTH stdio (JVM args) and Streamable HTTP — one starter, no swap.
+  implementation 'org.springframework.ai:spring-ai-starter-mcp-server-webmvc'
+  compileOnly 'org.projectlombok:lombok'
+  developmentOnly 'org.springframework.boot:spring-boot-devtools'
+  annotationProcessor 'org.projectlombok:lombok'
+  testImplementation 'org.springframework.boot:spring-boot-starter-test'
+  testCompileOnly 'org.projectlombok:lombok'
+  testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+  testAnnotationProcessor 'org.projectlombok:lombok'
+}
+
+dependencyManagement {
+  imports {
+    mavenBom "org.springframework.ai:spring-ai-bom:${springAiVersion}"
+  }
+}
+
+tasks.named('test') {
+  useJUnitPlatform()
+}
